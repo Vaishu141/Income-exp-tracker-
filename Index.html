@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Income Expense Calculator</title>
+  <script src="script.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center p-6">
+
+  <!-- Header -->
+  <h1 class="text-3xl font-bold mb-6">Income Expense Calculator</h1>
+
+  <!-- Totals Section -->
+  <div class="w-full max-w-2xl bg-gray-800 rounded-lg shadow-lg p-4 mb-6">
+    <div class="flex justify-between text-lg font-semibold">
+      <p>Total Income: <span id="total-income" class="text-green-400">₹0</span></p>
+      <p>Total Expense: <span id="total-expense" class="text-red-400">₹0</span></p>
+      <p>Balance: <span id="balance" class="text-yellow-400">₹0</span></p>
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <div class="w-full max-w-2xl bg-gray-800 rounded-lg shadow-lg p-4 mb-6">
+    <form id="entry-form" class="flex flex-col gap-3">
+      <input id="description" type="text" placeholder="Description"
+        class="p-2 rounded bg-gray-700 focus:outline-none" required />
+      <input id="amount" type="number" placeholder="Amount"
+        class="p-2 rounded bg-gray-700 focus:outline-none" required />
+
+      <!-- Type Selection -->
+      <div class="flex gap-4">
+        <label class="flex items-center gap-2">
+          <input type="radio" name="type" value="income" checked class="accent-green-500" /> Income
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="type" value="expense" class="accent-red-500" /> Expense
+        </label>
+      </div>
+
+      <div class="flex gap-3">
+        <button type="submit"
+          class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded font-semibold">
+          Add Entry
+        </button>
+        <button type="reset"
+          class="bg-gray-500 hover:bg-gray-600 px-4 py-2 rounded font-semibold">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="w-full max-w-2xl bg-gray-800 rounded-lg shadow-lg p-4 mb-6">
+    <div class="flex gap-4">
+      <label class="flex items-center gap-2">
+        <input type="radio" name="filter" value="all" checked class="accent-blue-500" /> All
+      </label>
+      <label class="flex items-center gap-2">
+        <input type="radio" name="filter" value="income" class="accent-green-500" /> Income
+      </label>
+      <label class="flex items-center gap-2">
+        <input type="radio" name="filter" value="expense" class="accent-red-500" /> Expense
+      </label>
+    </div>
+  </div>
+
+  <!-- Entries List -->
+  <div class="w-full max-w-2xl bg-gray-800 rounded-lg shadow-lg p-4">
+    <ul id="entries" class="flex flex-col gap-3"></ul>
+  </div>
+
+</body>
+</html>
